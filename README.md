@@ -17,13 +17,22 @@ F18은 일반 키라서 누르는 즉시 전환됩니다.
 
 ## 설치
 
+Homebrew:
+
+```sh
+brew install seongilp/tap/ko-ime
+brew services start ko-ime
+```
+
+또는 저장소를 받아 직접 설치:
+
 ```sh
 git clone https://github.com/seongilp/ko-ime.git
 cd ko-ime
 ./install.sh
 ```
 
-그다음 단축키를 한 번만 직접 지정합니다.
+두 방법 중 하나만 쓰세요. 그다음 단축키를 한 번만 직접 지정합니다.
 
 1. 시스템 설정 > 키보드 > 키보드 단축키 > 입력 소스
 2. "이전 입력 소스 선택"을 더블클릭
@@ -68,10 +77,16 @@ hidutil property --get UserKeyMapping
 제거:
 
 ```sh
+# Homebrew로 설치한 경우
+brew services stop ko-ime
+brew uninstall ko-ime
+hidutil property --set '{"UserKeyMapping":[]}'
+
+# install.sh로 설치한 경우
 ./uninstall.sh
 ```
 
-`uninstall.sh`는 `hidutil` 리매핑을 통째로 비웁니다. 다른 리매핑을 함께 쓰고 있다면 주의하세요.
+두 경우 모두 `hidutil` 리매핑을 통째로 비웁니다. 다른 리매핑을 함께 쓰고 있다면 주의하세요.
 
 ## 환경
 
