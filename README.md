@@ -76,3 +76,7 @@ hidutil property --get UserKeyMapping
 ## 환경
 
 macOS 27.0.1, 내장 키보드와 블루투스 Magic Keyboard에서 확인했습니다.
+
+## 라이선스
+
+[MIT](LICENSE)
