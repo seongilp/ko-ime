@@ -1,0 +1,15 @@
+#!/bin/sh
+# Caps Lock(0x39)과 오른쪽 Command(0xE7)를 F18(0x6D)로 리매핑한다.
+# F18은 시스템 설정에서 "이전 입력 소스 선택" 단축키로 지정해 둔다.
+# hidutil --set 은 기존 매핑을 통째로 덮어쓰므로 필요한 매핑을 모두 한 번에 적는다.
+
+set -eu
+
+CAPS_LOCK=0x700000039
+RIGHT_COMMAND=0x7000000E7
+F18=0x70000006D
+
+hidutil property --set "{\"UserKeyMapping\":[
+  {\"HIDKeyboardModifierMappingSrc\":${CAPS_LOCK},\"HIDKeyboardModifierMappingDst\":${F18}},
+  {\"HIDKeyboardModifierMappingSrc\":${RIGHT_COMMAND},\"HIDKeyboardModifierMappingDst\":${F18}}
+]}" >/dev/null
